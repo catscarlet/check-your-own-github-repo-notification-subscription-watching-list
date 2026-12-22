@@ -6,16 +6,17 @@ const {transformAssetUrls} = vuetifyPluginModule;
 
 module.exports = defineConfig({
     plugins: [
-      Vue({
-        template: {transformAssetUrls},
-    }),
-      vuetifyPlugin({
-        autoImport: true,
-    }),
+        Vue({
+            template: {transformAssetUrls},
+        }),
+        vuetifyPlugin({
+            autoImport: true,
+        }),
     ],
     define: {'process.env': {}},
     server: {
         host: '0.0.0.0',
         port: 5173,
+        allowedHosts: true,
     },
 });
