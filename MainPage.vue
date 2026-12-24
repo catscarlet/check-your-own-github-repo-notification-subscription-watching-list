@@ -16,12 +16,15 @@
                 <v-card>
                     <v-card-title>{{ i18nTexts.title }}</v-card-title>
                     <v-card-text>
-                        <p>{{ i18nTexts.para1 }}</p>
-                        <p class="mt-2">{{ i18nTexts.para2 }}</p>
-                        <p class="mt-2">{{ i18nTexts.para3 }}</p>
+                        <p v-html="i18nTexts.content"></p>
                         <div class="mt-3">
                             <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token" target="_blank" rel="noopener" class="text-primary">
-                                {{ i18nTexts.linkGuide }}
+                                {{ i18nTexts.linkPatGuide }}
+                            </a>
+                        </div>
+                        <div class="mt-3">
+                            <a href="https://github.com/catscarlet/check-your-own-github-repo-notification-subscription-watching-list" target="_blank" rel="noopener" class="text-primary">
+                                {{ i18nTexts.linkGitHub }}
                             </a>
                         </div>
                     </v-card-text>
@@ -139,11 +142,10 @@ const icon = {
 };
 
 const i18nTexts = Object.freeze({
-    title: 'GitHub Personal Access Token Information',
-    para1: 'GitHub supports two kinds of personal access tokens: fine‑grained personal access token and personal access token (classic).',
-    para2: 'Fine‑grained tokens provide better security with limited repository scope and granular permissions. Some REST API features may require classic token. Treat your token like a password, do not expose it publicly.',
-    para3: 'Required permission for this tool: read access for repositories & subscriptions.',
-    linkGuide: 'Go to GitHub Personal Access Token guide page',
+    title: 'Don\'t you hate it when no Notification by default?',
+    content: '<p>On May 18, 2025, GitHub deprecated automatic repository watching (<a href="https://github.com/orgs/community/discussions/157470" target="_blank" class="text-primary">link</a>).</p><p>Watching for newly created repositories is set to <strong>[Participating and @mentions]</strong>.</p><p>You will not receive any email or in-site notifications unless someone mentions you in an issue or pull request.</p><p><strong>EVEN FOR YOUR OWN REPOSITORIES</strong>.</p><p>This is a poor default setting. Worse still, you can only <strong>[Unwatch]</strong> under <strong>[Settings-Notifications-Subscriptions]</strong>. What a Microslop joke.</p><p>This project helps you check the notification subscriptions for all your own repositories.</p><p>To use this tool, a fine-grained personal access token is required. Go to <a href="https://github.com/settings/personal-access-tokens" target="_blank" class="text-primary">GitHub fine-grained personal access tokens page</a> and generate a token.</p><p>Set repository access to <strong>All repositories</strong>. You need the <strong>"Metadata" permission under Repositories</strong> and the <strong>"Watching" permission under Account</strong>. Read-only permissions are sufficient. GitHub does not allow us to modify these settings outside; you still need to change them on GitHub.</p>',
+    linkPatGuide: 'Go to GitHub Personal Access Token guide page',
+    linkGitHub: 'For more information, please visit the project\'s GitHub repository',
     btnOk: 'OK',
 });
 
